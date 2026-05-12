@@ -1,25 +1,144 @@
-{
-  "name": "kaspi-expert",
-  "version": "1.0.0",
-  "private": true,
-  "dependencies": {
-    "react": "^18.2.0",
-    "react-dom": "^18.2.0",
-    "react-scripts": "5.0.1"
-  },
-  "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "sync": "npx cap sync",
-    "android": "npx cap open android"
-  },
-  "browserslist": {
-    "production": [">0.2%", "not dead", "not op_mini all"],
-    "development": ["last 1 chrome version"]
-  },
-  "devDependencies": {
-    "@capacitor/android": "^5.0.0",
-    "@capacitor/cli": "^5.0.0",
-    "@capacitor/core": "^5.0.0"
-  }
-}
+# 📱 Kaspi Эксперт — Инструкция сборки APK
+
+## Что нужно установить заранее
+
+1. **Node.js** (v18+) → https://nodejs.org
+2. **Android Studio** → https://developer.android.com/studio
+   - При установке отметить: Android SDK, Android SDK Platform, Android Virtual Device
+3. **Java JDK 17** → обычно ставится вместе с Android Studio
+
+---
+
+## Шаг 1 — Установить зависимости
+
+Открой терминал в папке проекта `kaspi-app/` и выполни:
+
+```bash
+npm install
+```
+
+---
+
+## Шаг 2 — Собрать React-приложение
+
+```bash
+npm run build
+```
+
+После этого появится папка `build/` с готовым HTML/JS/CSS.
+
+---
+
+## Шаг 3 — Добавить Android платформу
+
+```bash
+npx cap add android
+npx cap sync
+```
+
+Это создаст папку `android/` — готовый Android-проект.
+
+---
+
+## Шаг 4 — Открыть в Android Studio
+
+```bash
+npx cap open android
+```
+
+Откроется Android Studio с проектом.
+
+---
+
+## Шаг 5 — Сменить иконку приложения (по желанию)
+
+В Android Studio:
+- Правый клик на `app/res` → New → Image Asset
+- Загрузи свой логотип
+
+---
+
+## Шаг 6 — Собрать APK
+
+В Android Studio:
+1. Меню **Build** → **Build Bundle(s) / APK(s)** → **Build APK(s)**
+2. Подождать 1–2 минуты
+3. Нажать **Locate** во всплывающем уведомлении
+
+APK будет по пути:
+```
+android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+---
+
+## Шаг 7 — Установить на телефон
+
+### Способ А — через кабель USB:
+```bash
+adb install android/app/build/outputs/apk/debug/app-debug.apk
+```
+
+### Способ Б — отправить файл:
+- Скинь APK в Telegram/WhatsApp себе
+- На телефоне открой файл
+- Разреши установку из неизвестных источников (Настройки → Безопасность)
+- Установить
+
+---
+
+## Чтобы другие могли установить
+
+1. Собери APK по инструкции выше
+2. Загрузи файл `app-debug.apk` на:
+   - **Google Drive** / Яндекс Диск
+   - **Telegram** (отправь в канал или группу)
+   - Любой файлообменник
+3. Поделись ссылкой — получатель скачивает и устанавливает
+
+> ⚠️ При установке телефон попросит разрешить «установку из неизвестных источников» — это нормально для APK не из Play Store.
+
+---
+
+## Release APK (для распространения без Play Store)
+
+Для подписанного APK (более профессиональный вариант):
+
+1. В Android Studio: **Build** → **Generate Signed Bundle / APK**
+2. Создай keystore (ключ подписи) — сохрани его, он нужен для обновлений!
+3. Выбери **APK** → **release**
+4. Готовый файл: `android/app/build/outputs/apk/release/app-release.apk`
+
+---
+
+## Структура проекта
+
+```
+kaspi-app/
+├── public/
+│   └── index.html          # HTML шаблон
+├── src/
+│   ├── index.js            # Точка входа React
+│   └── App.jsx             # Главный компонент (весь код приложения)
+├── android/                # (создаётся после npx cap add android)
+├── build/                  # (создаётся после npm run build)
+├── capacitor.config.js     # Настройки Capacitor
+└── package.json            # Зависимости
+```
+
+---
+
+## Частые ошибки
+
+| Ошибка | Решение |
+|--------|---------|
+| `ANDROID_HOME not set` | Укажи путь к SDK в переменных среды |
+| `SDK not found` | Открой Android Studio → SDK Manager → установи нужную версию |
+| `Gradle build failed` | File → Sync Project with Gradle Files |
+| Белый экран в приложении | Проверь, что `npm run build` прошёл без ошибок |
+
+---
+
+## Вопросы?
+
+Если что-то не работает — опиши ошибку, помогу разобраться!

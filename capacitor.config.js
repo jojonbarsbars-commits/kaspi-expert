@@ -1,13 +1,6 @@
-const config = {
-  appId: "kz.kaspi.expert",
-  appName: "Kaspi Эксперт",
-  webDir: "build",
-  server: {
-    androidScheme: "https"
-  },
-  android: {
-    backgroundColor: "#0f0c29"
-  }
-};
+import React from 'react';
+import ReactDOM from 'react-dom/client';
+import App from './App';
 
-module.exports = config;
+const root = ReactDOM.createRoot(document.getElementById('root'));
+root.render(<App />);
